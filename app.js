@@ -1,8 +1,9 @@
 const  express = require("express");
 const app = express();
-
 const cookieParser = require("cookie-parser");
 const path = require("path")
+const db = require("./config/mongoose-connection");
+
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -11,8 +12,12 @@ app.use(express.static(path.join(__dirname, "public")));
 
 app.set("view engine", "ejs");
 
-app.get("/", (req, res) => {
+app.use("/owners", require("./routes/ownersRoutes.js"));
+app.use("/users", require("./routes/usersRoutes.js"));
+app.use("/products", require("./routes/productsRoutes.js"));
+app.get("/", function(req, res) {
     res.send("hey");
 });
 
 app.listen(3000);
+
